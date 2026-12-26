@@ -2,22 +2,22 @@
 
 A static black-and-orange matchday dashboard for GitHub Pages.
 
-## V2 features
+## Features
 - Four live countdowns: Arrive on Site (KO - 6h), Posts (KO - 4h), Ref Test (KO - 2h), Kick-Off.
-- Match date and 24-hour KO editor.
+- Match date and 24-hour kick-off editor.
 - Grey borders normally, orange at 30 minutes or less, red at 15 minutes or less; completed milestones turn muted grey.
-- Premier League and EFL Championship scores only; other competitions are filtered out.
-- Live football score list, search, match-state filters, manual refresh and 60-second auto-refresh.
-- Pin one match; it is promoted into a separate pinned section at the top and remembered in LocalStorage.
-- Responsive layout, full-screen mode, no backend or build step.
+- Premier League and EFL Championship scores only.
+- Live scores, scheduled fixtures and completed results returned by the two ESPN competition feeds.
+- Search, match-state filters, manual refresh and 60-second auto-refresh.
+- Pin one match; it is promoted into a separate pinned section and remembered in LocalStorage.
+- Responsive layout and full-screen mode. No backend, build step, account or API key required.
 
-## Free scores
-V2 uses the public SportScore football widget endpoint:
-`https://sportscore.com/api/widget/matches/?sport=football&limit=50`
+## Score source
+The dashboard fetches ESPN's public scoreboard JSON directly from the browser:
+- Premier League: `https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard`
+- EFL Championship: `https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2/scoreboard`
 
-SportScore advertises a free no-key JSON API, CORS access and approximately 10,000 requests per 24 hours per IP, in exchange for a visible Powered by SportScore link. The dashboard includes that attribution link. Check SportScore's current documentation and terms before relying on it operationally.
-
-Important: the feed is a third-party service. Competition coverage, match fields, limits and availability are controlled by SportScore and can change. This client normalizes common response field names and filters competition names to the English Premier League and EFL Championship; if the provider changes its schema or competition labels, update `normalize()`, `extract()` and `isTargetCompetition()` in `index.html`. A static GitHub Pages site cannot hide API keys, so this version intentionally uses a no-key source.
+The two feeds are combined. ESPN's endpoints are undocumented and not guaranteed as a public developer service; ESPN may change or restrict them without notice. The dashboard refreshes every 60 seconds and displays an error if a feed cannot be reached. The feed returns the scoreboard events available for its current date; it is not a guaranteed historical results database or complete season archive.
 
 ## Deploy on GitHub Pages
 1. Create a GitHub repository.
@@ -27,7 +27,7 @@ Important: the feed is a third-party service. Competition coverage, match fields
 5. Open the published Pages URL.
 
 ## Local preview
-Open `index.html` in a modern browser. Browser network rules or the provider's CORS policy may affect local file previews; test via GitHub Pages for the real hosted behaviour.
+Open `index.html` in a modern browser. Browser network rules can affect local-file previews; test via GitHub Pages for the hosted behaviour.
 
 ## Persistence
-KO date/time and pinned match are saved in the browser's LocalStorage on that device/browser. They do not automatically sync between devices.
+Kick-off date/time and pinned match are saved in the browser's LocalStorage on that device/browser. They do not automatically sync between devices.
