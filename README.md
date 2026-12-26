@@ -6,6 +6,7 @@ A static black-and-orange matchday dashboard for GitHub Pages.
 - Four live countdowns: Arrive on Site (KO - 6h), Posts (KO - 4h), Ref Test (KO - 2h), Kick-Off.
 - Match date and 24-hour KO editor.
 - Grey borders normally, orange at 30 minutes or less, red at 15 minutes or less; completed milestones turn muted grey.
+- Premier League and EFL Championship scores only; other competitions are filtered out.
 - Live football score list, search, match-state filters, manual refresh and 60-second auto-refresh.
 - Pin one match; it is promoted into a separate pinned section at the top and remembered in LocalStorage.
 - Responsive layout, full-screen mode, no backend or build step.
@@ -16,7 +17,7 @@ V2 uses the public SportScore football widget endpoint:
 
 SportScore advertises a free no-key JSON API, CORS access and approximately 10,000 requests per 24 hours per IP, in exchange for a visible Powered by SportScore link. The dashboard includes that attribution link. Check SportScore's current documentation and terms before relying on it operationally.
 
-Important: the feed is a third-party service. Competition coverage, match fields, limits and availability are controlled by SportScore and can change. This client normalizes common response field names; if the provider changes its schema, update `normalize()` and `extract()` in `index.html`. A static GitHub Pages site cannot hide API keys, so this version intentionally uses a no-key source.
+Important: the feed is a third-party service. Competition coverage, match fields, limits and availability are controlled by SportScore and can change. This client normalizes common response field names and filters competition names to the English Premier League and EFL Championship; if the provider changes its schema or competition labels, update `normalize()`, `extract()` and `isTargetCompetition()` in `index.html`. A static GitHub Pages site cannot hide API keys, so this version intentionally uses a no-key source.
 
 ## Deploy on GitHub Pages
 1. Create a GitHub repository.
